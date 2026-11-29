@@ -248,7 +248,6 @@ u08* loadQOI
                     u08 zeroCounter = 0;
                     for(u08 i = 0; i < 6; ++i)
                     {
-                        // TODO: double-check this logic.
                         byteBuffer[i] = file->data[index++];
                         if(byteBuffer[i] != 0)
                         {
