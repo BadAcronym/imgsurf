@@ -404,7 +404,8 @@ u08* loadPNG
     BinBuffer *file,
     u32       *width,
     u32       *height,
-    u08       channels
+    u08       channels,
+    u64       *bytesRead
 ){
     u08 header[8] = { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A };
     *width  = 0;

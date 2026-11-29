@@ -45,7 +45,8 @@ u08* loadBMP
     BinBuffer *file,
     u32       *width,
     u32       *height,
-    u08       channels
+    u08       channels,
+    u64       *bytesRead
 );
 
 bool writeBMP
@@ -62,7 +63,8 @@ u08* loadPNG
     BinBuffer *file,
     u32       *width,
     u32       *height,
-    u08       channels
+    u08       channels,
+    u64       *bytesRead
 );
 
 bool writePNG
@@ -79,7 +81,8 @@ u08* loadQOI
     BinBuffer *file,
     u32       *width,
     u32       *height,
-    u08       channels
+    u08       channels,
+    u64       *bytesRead
 );
 
 bool writeQOI
@@ -97,7 +100,8 @@ extern u08* imLoadFile
     u32        *width,
     u32        *height,
     u08        channels,
-    u08        bitdepth
+    u08        bitdepth,
+    u64        *bytesRead
 );
 
 extern u08* imLoadPtr
@@ -107,7 +111,8 @@ extern u08* imLoadPtr
     u32       *width,
     u32       *height,
     u08       channels,
-    u08       bitdepth
+    u08       bitdepth,
+    u64       *bytesRead
 );
 
 extern bool imWriteFile

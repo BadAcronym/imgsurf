@@ -100,7 +100,8 @@ u08* imLoadFile
     u32        *width,
     u32        *height,
     u08        channels,
-    u08        bitdepth
+    u08        bitdepth,
+    u64        *bytesRead
 ){
     u08 *image = 0;
     u08 format = U08MAX;
@@ -146,7 +147,7 @@ u08* imLoadFile
                 return 0;
             }
 
-            image = loadQOI(&file, width, height, channels);
+            image = loadQOI(&file, width, height, channels, bytesRead);
 
             break;
         }
@@ -158,13 +159,13 @@ u08* imLoadFile
                 return 0;
             }
 
-            image = loadPNG(&file, width, height, channels);
+            image = loadPNG(&file, width, height, channels, bytesRead);
 
             break;
         }
         case IM_FILE_BMP:
         {
-            image = loadBMP(&file, width, height, channels);
+            image = loadBMP(&file, width, height, channels, bytesRead);
             break;
         }
         case IM_FILE_WEBP:
@@ -201,7 +202,8 @@ u08* imLoadPtr
     u32       *width,
     u32       *height,
     u08       channels,
-    u08       bitdepth
+    u08       bitdepth,
+    u64       *bytesRead
 ){
     if(fileFormat == IM_FILE_QOI)
     {
@@ -210,15 +212,15 @@ u08* imLoadPtr
             IM_ERROR("only a bitdepth of 8 is supported by QOI.");
             return 0;
         }
-        return loadQOI(file, width, height, channels);
+        return loadQOI(file, width, height, channels, bytesRead);
     }
     else if(fileFormat == IM_FILE_PNG)
     {
-        return loadPNG(file, width, height, channels);
+        return loadPNG(file, width, height, channels, bytesRead);
     }
     else if(fileFormat == IM_FILE_BMP)
     {
-        return loadBMP(file, width, height, channels);
+        return loadBMP(file, width, height, channels, bytesRead);
     }
 
     IM_ERROR("format unsupported or not implemented yet. Try QOI/PNG/BMP.");

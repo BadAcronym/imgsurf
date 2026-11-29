@@ -6,7 +6,8 @@ u08* loadBMP
     BinBuffer *file,
     u32       *width,
     u32       *height,
-    u08       channels
+    u08       channels,
+    u64       *bytesRead
 ){
     IM_WARN("BMP loading not implemented yet.");
     return 0;

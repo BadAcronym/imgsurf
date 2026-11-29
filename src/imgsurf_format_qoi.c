@@ -30,7 +30,8 @@ u08* loadQOI
     BinBuffer *file,
     u32       *width,
     u32       *height,
-    u08       channels
+    u08       channels,
+    u64       *bytesRead
 ){
     char magic[5] = "qoif";
     *width  = 0;
@@ -328,11 +329,13 @@ u08* loadQOI
                 #ifdef IM_LOG_READ
                 IM_DEBUG("QOI end-of-stream reached.");
                 #endif
+                *bytesRead = index;
                 return image;
             }
         }
     }
 
+    *bytesRead = index;
     return image;
 }
 
