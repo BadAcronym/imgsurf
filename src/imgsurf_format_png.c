@@ -524,7 +524,8 @@ u08* loadPNG
         readChunkCRC(file, &index);
     }
 
-    DeflateInfo dfInfo = dsReadZlibPtr(imgIdat.data, imgFiltered, *width * *height * 5);
+    DeflateInfo dfInfo = dsReadZlibPtr(imgIdat.data, file->size, imgFiltered,
+                                       *width * *height * 5);
     if(!dfInfo.success)
     {
         IM_ERROR("could not decode zlib compressed image data.");
