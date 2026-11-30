@@ -112,8 +112,8 @@ u08* imLoadFile
         return 0;
     }
 
-    StringView path_sv = pdCstrSV(path);
-    u08        code    = pdVerifyPath(path_sv);
+    StringView pathSV = pdCstrSV(path);
+    u08        code   = pdVerifyPath(pathSV);
     if(code == PD_TYPE_ERROR)
     {
         IM_ERROR("path '%s' is not valid.", path);

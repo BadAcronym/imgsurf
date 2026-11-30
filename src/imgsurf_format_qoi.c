@@ -334,7 +334,7 @@ u08* loadQOI
         }
     }
 
-    *bytesRead = index;
+    *bytesRead = index - 1;
     return image;
 }
 
