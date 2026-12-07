@@ -9,17 +9,18 @@ f_internal bool verifyImage_read
     const char *name_png
 ){
     IM_DEBUG("trying to verify reading image: %s with %s", name_qoi, name_png);
-    u32 width  = 0;
-    u32 height = 0;
+    u32 width     = 0;
+    u32 height    = 0;
+    u64 bytesRead = 0;
 
-    u08 *testQOI = imLoadFile(name_qoi, &width, &height, IM_CHANNELS_4, 8);
+    u08 *testQOI = imLoadFile(name_qoi, &width, &height, IM_CHANNELS_4, 8, &bytesRead);
     if(!testQOI)
     {
         IM_FAIL("imLoadFile on QOI.");
         return false;
     }
 
-    u08 *testPNG = imLoadFile(name_png, &width, &height, IM_CHANNELS_4, 8);
+    u08 *testPNG = imLoadFile(name_png, &width, &height, IM_CHANNELS_4, 8, &bytesRead);
     if(!testPNG)
     {
         IM_FAIL("imLoadFile on PNG.");
@@ -74,10 +75,11 @@ f_internal bool verifyImage_write
 ){
     IM_DEBUG("trying to verify writing loaded image: '%s'", name);
 
-    u32 width  = 0;
-    u32 height = 0;
+    u32 width     = 0;
+    u32 height    = 0;
+    u64 bytesRead = 0;
 
-    u08 *test = imLoadFile(name, &width, &height, IM_CHANNELS_4, 8);
+    u08 *test = imLoadFile(name, &width, &height, IM_CHANNELS_4, 8, &bytesRead);
     if(!test)
     {
         IM_ERROR("imLoadFile could not read QOI.");
@@ -93,7 +95,7 @@ f_internal bool verifyImage_write
     }
 
     u08 *reconstructedQOI = imLoadFile("assets/reconstructed.qoi", &width, &height,
-                                           IM_CHANNELS_4_FLIP, 8);
+                                           IM_CHANNELS_4_FLIP, 8, &bytesRead);
     if(!reconstructedQOI)
     {
         IM_ERROR("imLoadFile could not load reconstructed QOI image.");
@@ -147,7 +149,7 @@ f_internal bool verifyImage_write
     }
 
     u08 *reconstructedPNG = imLoadFile("assets/reconstructed.png", &width, &height,
-                                           IM_CHANNELS_4, 8);
+                                           IM_CHANNELS_4, 8, &bytesRead);
     if(!reconstructedPNG)
     {
         IM_ERROR("imLoadFile could not load reconstructed PNG image.");
