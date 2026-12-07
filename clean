@@ -19,14 +19,34 @@ then
     rm ./a.out
 fi
 
-for file in *.o
+for obj in *.o
 do
-    if [[ ! -f $file ]]
+    if [[ ! -f $obj ]]
     then
         continue;
     fi
 
-    rm $file
+    rm $obj
+done
+
+for obj in *.obj
+do
+    if [[ ! -f $obj ]]
+    then
+        continue;
+    fi
+
+    rm $obj
+done
+
+for out in callgrind.*
+do
+    if [[ ! -f $out ]]
+    then
+        continue;
+    fi
+
+    rm $out
 done
 
 pushd ./assets/ > /dev/null
