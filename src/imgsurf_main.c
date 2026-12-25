@@ -130,7 +130,7 @@ u08* imLoadFile
         return 0;
     }
 
-    BinBuffer file = pdReadBinFile(path);
+    BinBuffer file = pdBBReadFile(path);
     if(!file.data)
     {
         IM_ERROR("could not open file '%s' for reading.", path);

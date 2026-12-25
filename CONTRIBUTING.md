@@ -12,7 +12,7 @@ Where possible, please provide error checking for things like an unexpected end-
 or malformed image data, according to the specificaton.
 
 please don't use `fread()` more than once, use puddle's provided `pdSVReadFile` or
-`pdReadBinFile`, then work with the pointer to the buffer.
+`pdBBReadFile`, then work with the pointer to the buffer.
 
 The printing macros function just like `printf/fprintf`, but they will choose the
 correct streams and formats for you, as well as print the location in case of an error.
